@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.5'
+    id 'io.spring.dependency-management' version '1.1.5'
+}
+
+group = 'org.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '21'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // 🌐 Web
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 🗄️ JPA
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 🔐 Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // ✅ Validation
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 🛢️ MySQL (FIXED)
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // 🔑 JWT
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+    // 🧪 Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
